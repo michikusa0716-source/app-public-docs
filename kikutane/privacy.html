@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キクタネ プライバシーポリシー</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --card: #f9fafb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --fg: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #374151;
+        --accent: #2dd4bf;
+        --card: #1f2937;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.75;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+    ul {
+      padding-left: 1.4rem;
+    }
+    a {
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>キクタネ プライバシーポリシー</h1>
+    <p class="meta">
+      対象アプリ: キクタネ（KIKUTANE / Android / <code>com.michifactory.kikutane</code>）<br>
+      開発者名: Michikusa / 文案更新日: 2026-12-12
+    </p>
+
+    <p><a href="./index.html">キクタネの公開文書</a> ｜ <a href="./support.html">お問い合わせ</a></p>
+    <div class="note"><strong>公開準備中の文案：</strong>Android版の最終リリースビルドに合わせて内容を確認し、正式な制定日を確定します。Windows版は対象外です。</div>
+    <h2>1. 基本方針</h2>
+    <p>
+      「キクタネ」（以下「本アプリ」）は、利用者のプライバシーを最優先とし、利用者の個人情報や端末固有識別子を自動収集・外部送信しない設計としています。
+    </p>
+
+    <h2>2. 本アプリが端末内で参照・生成する情報</h2>
+    <p>
+      本アプリは、利用者がAIチャットサービス等へ端末状況を共有しやすいテキストを作成するために、端末内の以下のシステム環境情報および生成情報のみを取り扱います。
+    </p>
+    <ul>
+      <li>デバイス基本情報（メーカー名、モデル名、ブランド名、CPUアーキテクチャ）</li>
+      <li>OS環境情報（Androidバージョン、APIレベル、ビルド番号）</li>
+      <li>ディスプレイ・表示領域情報（物理解像度、画面密度、リフレッシュレート、アプリ表示領域、画面の向き）</li>
+      <li>メモリ（RAM）情報（総容量、空き容量、低メモリ警告の有無）</li>
+      <li>内部ストレージ（<code>/data</code>）情報（総容量、空き容量、使用中容量・割合）</li>
+      <li>バッテリー情報（残量、充電状態、給電方式、温度、電圧、健全性状態）</li>
+      <li>ネットワーク接続状態（Wi-Fi / モバイル通信 / VPN 等の接続種別およびOSが報告する接続・インターネット検証状態）</li>
+      <li>スナップショット生成日時（端末時刻に基づき生成されるタイムスタンプ）</li>
+      <li>利用者が任意に入力した自由入力相談文</li>
+    </ul>
+    <div class="note">
+      <strong>取得・参照しない情報：</strong>
+      本アプリは、IMEI、IMSI、SIMシリアル番号、Android ID（SSAID）、MACアドレス、電話番号、連絡先、位置情報、アカウント情報等のハードウェア固有識別子および個人情報を自動取得・送信しません。
+    </div>
+
+    <h2>3. 利用権限（パーミッション）</h2>
+    <p>
+      本アプリが要求する Android 権限は、ネットワーク接続種別を確認するための通常権限 <code>android.permission.ACCESS_NETWORK_STATE</code> のみです。危険権限および <code>INTERNET</code> 権限は要求しません。
+    </p>
+
+    <h2>4. 情報の保持・永続化・破棄条件</h2>
+    <ul>
+      <li><strong>メモリ内一時保持のみ：</strong>本アプリが取得・生成した端末スナップショットおよび利用者が自由入力欄へ入力した相談文は、アプリ起動中の端末メモリ（RAM）内でのみ一時的に保持されます。</li>
+      <li><strong>永続化なし：</strong>本アプリ自身による端末ストレージ（ファイル、データベース、設定領域等）、出力ログ、または外部サーバーへの永続的な保存・蓄積は行いません。アカウント登録やクラウド同期機能も有していません。</li>
+      <li><strong>破棄条件：</strong>メモリ内に保持された端末スナップショットおよび自由入力相談文は、画面上の状態が更新・クリアされると参照されなくなり、プロセス終了時にはアプリのメモリ内状態が失われます。画面を閉じるだけでプロセスが終了するとは限りません。コピー・共有後の情報については第5節をご覧ください。</li>
+    </ul>
+
+    <h2>5. コピー・外部共有後の情報管理について</h2>
+    <ul>
+      <li><strong>直接自動送信なし：</strong>本アプリは開発者サーバー、広告SDK、アクセス解析SDK等へのデータ送信を一切行いません。</li>
+      <li><strong>コピー後のクリップボード管理：</strong>利用者が「コピー」ボタンを操作した場合、生成されたテキストは Android OS のクリップボードへ格納されます。コピー後のクリップボード履歴の保持期間、自動削除、他アプリからの参照可否等は Android OS および利用端末の仕様・設定に従います（本アプリ側からコピー済みのクリップボード履歴を自動削除・管理することはできません）。</li>
+      <li><strong>外部共有後の情報管理：</strong>利用者が「共有する」ボタンを操作し、OS の共有シート経由で選択した外部アプリ（ChatGPT、Gemini、Claude等）へテキストを渡した場合、共有後のデータ保管・利用・削除は共有先サービス提供者の利用規約・プライバシーポリシーおよび利用者ご自身の管理に従います。</li>
+      <li><strong>自由入力欄のご注意：</strong>自由入力欄に氏名・住所・電話番号・パスワード・機密情報等を入力された場合、その内容は共有テキストおよびコピーテキストに含まれます。コピー・共有の前にプレビュー画面で内容を十分にご確認ください。</li>
+    </ul>
+
+    <h2>6. 安全管理措置（実装に基づく保護）</h2>
+    <ul>
+      <li><strong>最小権限アーキテクチャ：</strong>危険権限および <code>INTERNET</code> 権限を要求せず、アプリ単体から外部ネットワークへ直接通信できない構造としています。</li>
+      <li><strong>端末内処理・広告・解析SDK不使用：</strong>開発者サーバー、広告SDK、アクセス解析SDKを使用せず、すべての整形処理を端末内ローカルで完結させています。</li>
+      <li><strong>固有識別子APIの排除：</strong>ハードウェア固有識別子を参照するOS APIを使用しない実装とし、公開前の実装監査で確認する方針です。</li>
+      <li><strong>送信前プレビューと注意喚起：</strong>共有・コピー実行前に送信テキスト全文を確認できるプレビュー画面およびプライバシー注意事項を表示しています。</li>
+    </ul>
+
+    <h2>7. Webページ閲覧時のアクセス情報とアプリ本体の区別</h2>
+    <p>
+      本プライバシーポリシーのWebページは <strong>GitHub Pages</strong>（GitHub, Inc. 提供）を利用して公開されています。本Webページをブラウザで閲覧する際、GitHub Pages のホスティング基盤に対して利用者のアクセス情報（IPアドレス、ブラウザ種別、アクセス日時等）が送信・処理される場合があります。これらのアクセス情報はホスティング事業者（GitHub, Inc.）のプライバシーポリシー（<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>）に従って取り扱われるものであり、<strong>本アプリ本体（<code>com.michifactory.kikutane</code>）によるデータ処理・収集とは独立</strong>しています。本アプリ本体がこれらのアクセス情報を収集・利用することはありません。
+    </p>
+
+    <h2>8. お問い合わせに伴う情報の取り扱い</h2>
+    <p>利用者がお問い合わせ窓口へ連絡された場合、メールアドレス、お問い合わせ内容および利用者が任意に提供した情報を取得することがあります。これらはお問い合わせへの回答、不具合の調査、サービスの維持・改善に必要な範囲で利用します。</p>
+    <p>お問い合わせの管理にはGmail（Google提供）を利用します。問い合わせ情報は原則として対応完了後1年以内に削除し、保持する必要がなくなった場合はそれ以前に削除します。ただし、法令等により保持が必要な場合を除きます。Gmail側のバックアップ等はサービス提供者の取り扱いに従います。</p>
+    <p>利用者の同意なく、お問い合わせの原文や個人を識別できる情報を外部AIサービスへの入力や公開リポジトリへの掲載に使用することはありません。お問い合わせ情報へのアクセスは対応に必要な範囲に限定します。情報の確認・訂正・削除に関するご相談は下記窓口までご連絡ください。</p>
+    <h2>9. プライバシーポリシーの変更</h2>
+    <p>
+      法令改正や機能変更に応じて本ポリシーを改定することがあります。重要な変更がある場合は、本ページにて公表します。
+    </p>
+
+    <h2>10. お問い合わせ</h2>
+    <p>
+      本アプリのプライバシーに関するお問い合わせは、以下の窓口までご連絡ください。<br>
+      連絡先: <a href="mailto:michikusa0716@gmail.com">michikusa0716@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 Michikusa
+    </footer>
+  </main>
+</body>
+</html>
