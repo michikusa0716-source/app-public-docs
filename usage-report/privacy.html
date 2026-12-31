@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キクタネ - スマホ利用を確認 プライバシーポリシー</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --card: #f9fafb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --fg: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #374151;
+        --accent: #2dd4bf;
+        --card: #1f2937;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.75;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+    ul {
+      padding-left: 1.4rem;
+    }
+    a {
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>キクタネ - スマホ利用を確認 プライバシーポリシー</h1>
+    <p class="meta">
+      対象アプリ: キクタネ - スマホ利用を確認（端末表示名: キクタネ利用 / Android / <code>com.michifactory.usagereport</code>）<br>
+      公開URL: <code>https://michikusa0716-source.github.io/app-public-docs/usage-report/privacy.html</code><br>
+      提供者: MICHIKUSA / 発効日・最終改定日: 2026-12-31
+    </p>
+
+    <h2>1. 基本方針</h2>
+    <p>
+      MICHIKUSA（以下「当方」）は、Androidアプリ「キクタネ - スマホ利用を確認」（端末表示名「キクタネ利用」、パッケージID <code>com.michifactory.usagereport</code>、以下「本アプリ」）において、利用者のプライバシーを最優先とし、端末内のアプリ利用状況の集計・表示・通知を<strong>完全オフライン・端末内ローカル完結</strong>で行う設計としています。本アプリは開発者サーバー、広告SDK、アクセス解析SDK、アカウント登録、クラウド同期を一切使用しません。
+    </p>
+
+    <h2>2. 本アプリが端末内で参照・集計する情報</h2>
+    <p>
+      本アプリは、利用者の明示同意と「使用状況へのアクセス」権限の許可が揃った後に限り、インストール先ユーザープロファイル内の以下の情報のみを端末内で参照・集計します。
+    </p>
+    <ul>
+      <li><strong>アプリ利用イベント（<code>UsageStatsManager.queryEvents()</code>）</strong>：アプリの前面開始・終了、画面点灯・消灯、ロック状態、端末の起動・停止イベントから算出した日別・アプリ別の画面利用時間および集計状態</li>
+      <li><strong>アプリ表示名キャッシュ</strong>：<code>&lt;queries&gt;</code>（ランチャー起動可能なアプリに限定）により取得したアプリの表示名</li>
+      <li><strong>利用者が本アプリ内で設定した情報</strong>：同意記録、通知の有効／無効、通知予定時刻、通知への最多アプリ詳細表示の有効／無効、履歴保持期間</li>
+    </ul>
+    <div class="note">
+      <strong>取得・参照しない情報：</strong>
+      本アプリは、アプリ内の操作内容、閲覧中のWebページやURL、入力した文字・メッセージ内容、スクリーンショット、IMEI、IMSI、SIMシリアル番号、Android ID（SSAID）、MACアドレス、電話番号、連絡先、位置情報、アカウント情報等のハードウェア固有識別子および個人情報を一切取得・収集・送信しません。また、仕事用プロファイルおよび Android 15 以降のプライベートスペースのデータは対象外です。
+    </div>
+
+    <h2>3. 利用権限（パーミッション）と利用目的</h2>
+    <ul>
+      <li><strong><code>android.permission.PACKAGE_USAGE_STATS</code>（使用状況へのアクセス・必須）</strong>：日別・アプリ別の画面利用時間を端末内で集計し、グラフ・ランキング・レポートを作成するために使用します。初回同意画面での説明・同意チェック後に、利用者ご自身が端末のシステム設定から手動で許可した場合のみ機能し、同意・許可後はアプリを開いていない間（バックグラウンド）でも通知設定の有無にかかわらず端末内で定期的に集計します。</li>
+      <li><strong><code>android.permission.POST_NOTIFICATIONS</code>（通知権限・任意）</strong>：前日の利用レポートを翌朝（最善努力配信）でお知らせするために使用します。未許可のままでも集計・閲覧機能は利用できます。</li>
+      <li><strong><code>android.permission.RECEIVE_BOOT_COMPLETED</code>（起動時復旧）</strong>：端末の再起動やアプリ更新後に、同意済みであればバックグラウンド定期集計を再登録し、毎日の通知予約は通知がオンの場合にのみ再登録するために使用します。</li>
+      <li><strong>依存ライブラリ由来の補助権限</strong>：AndroidX WorkManager / Core により <code>WAKE_LOCK</code>、<code>FOREGROUND_SERVICE</code>、およびアプリ内部署名権限（<code>com.michifactory.usagereport.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>）がマージされますが、本アプリから前景サービス（Foreground Service）を起動する処理は持っていません。</li>
+    </ul>
+    <div class="note">
+      <strong>使用しない権限：</strong>
+      本アプリは <code>INTERNET</code>、<code>ACCESS_NETWORK_STATE</code>、<code>QUERY_ALL_PACKAGES</code>、<code>USE_EXACT_ALARM</code>、<code>SCHEDULE_EXACT_ALARM</code>、<code>BIND_ACCESSIBILITY_SERVICE</code> を一切宣言・使用しません。アプリ単体から外部ネットワークへ直接通信できない構造としています。
+    </div>
+
+    <h2>4. データの端末内保存・保持期間・削除・バックアップ除外</h2>
+    <ul>
+      <li><strong>端末内ローカル保存のみ</strong>：集計した日別・アプリ別利用時間、アプリ表示名キャッシュ、およびアプリ設定は、端末内のアプリ専用領域（SQLite / Room データベースおよびローカル設定領域）にのみ保存され、外部サーバーへ送信されることはありません。</li>
+      <li><strong>保持期間による自動削除</strong>：利用者が設定した保持期間（既定 365 日、設定画面で 90 日／180 日／365 日から変更可能）を超過した過去の利用履歴は、集計保存時に自動的に削除されます。</li>
+      <li><strong>利用者による全削除と復活防止</strong>：設定画面の「利用履歴を全削除」から、アプリ内に保存された日別・アプリ別の利用履歴、アプリ名キャッシュ、表示中の通知をいつでも削除できます。削除時点より前の履歴は取得下限時刻およびデータ世代の更新により再集計しても復元されません（同意状態・通知や保持期間の設定・端末OS側の利用履歴は残ります）。アプリ自体のアンインストールまたは端末OSの「ストレージを消去」により全データを完全に消去できます。</li>
+      <li><strong>クラウドバックアップおよび端末間転送からの除外</strong>：<code>android:allowBackup="false"</code>、<code>data_extraction_rules.xml</code>、および <code>backup_rules.xml</code> により、利用履歴データベースおよび設定領域が Google ドライブ等のクラウドバックアップや端末間データ転送の対象外となるよう構成しています。</li>
+    </ul>
+
+    <h2>5. 通知表示とロック画面プライバシーに関するご注意</h2>
+    <ul>
+      <li><strong>既定は汎用文言のみ</strong>：毎日のレポート通知は既定で「昨日のスマホ利用レポートが準備できました。タップして確認」等の汎用文言のみを表示し、アプリ名・利用時間・数値を含めません。</li>
+      <li><strong>任意の詳細表示とOS設定依存</strong>：設定画面の「通知に最多アプリと時間を表示」（既定オフ）を利用者が明示的にオンにした場合、利用権限があり前日の集計が確定かつ最多アプリが 1 分以上あるときに限り、前日の最多アプリ名と利用時間を通知本文に表示します。Android の仕様上、<strong>端末のロック画面設定によっては、ロック中にも表示される場合があります</strong>。ロック画面への表示を避けたい場合は、本設定をオフのままご利用いただくか、端末のロック画面通知設定をあわせてご確認ください。</li>
+    </ul>
+
+    <h2>6. 手動コピーおよび外部共有について</h2>
+    <ul>
+      <li><strong>自動送信なし・利用者起点の手動操作のみ</strong>：本アプリは集計結果を自動で外部送信しません。共有は利用者がプレビュー画面で内容を確認し、「コピー」または「共有する」を明示的に操作した場合のみ行われます。</li>
+      <li><strong>共有内容の選択</strong>：共有プレビュー画面では「ランキングを共有する」のオン／オフ切替（オフ時は合計画面利用時間のみ共有し、アプリ名・個別時間を出力しません）および詳細設定からのアプリ別除外を行えます。</li>
+      <li><strong>コピー・共有後の管理責任</strong>：コピー時は Android 13 以降で <code>EXTRA_IS_SENSITIVE</code> を指定してシステムプレビュー露出を抑制しますが、クリップボード履歴の保持や共有先アプリ（AIチャットサービス、メモアプリ等）におけるデータ管理は各OSおよび共有先サービス提供者の利用規約・プライバシーポリシーに従います。</li>
+    </ul>
+
+    <h2>7. 安全管理措置（実装に基づく保護）</h2>
+    <ul>
+      <li><strong>ネットワーク権限ゼロ設計</strong>：<code>INTERNET</code> および <code>ACCESS_NETWORK_STATE</code> 権限を持たず、アプリ本体からの外部送信経路を構造的に排除しています。</li>
+      <li><strong>同意前取得の禁止</strong>：利用者の明示同意前には、OS 側で権限が付与されていても利用履歴の取得・保存を行いません。</li>
+      <li><strong>時刻異常・欠測の安全側処理</strong>：端末時刻の巻き戻し・異常ジャンプ検知時は曖昧区間の取り込みを停止し、権限不足・未取得・欠測を「0分」として誤表示しない設計としています。</li>
+    </ul>
+
+    <h2>8. Webページ閲覧時のアクセス情報とアプリ本体の区別</h2>
+    <p>
+      本プライバシーポリシーのWebページは <strong>GitHub Pages</strong>（GitHub, Inc. 提供）を利用して公開しています。本Webページを外部ブラウザで閲覧する際、GitHub Pages のホスティング基盤に対して利用者のアクセス情報（IPアドレス、ブラウザ種別、アクセス日時等）が送信・処理される場合があります。これらのアクセス情報はホスティング事業者（GitHub, Inc.）のプライバシーポリシー（<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>）に従って取り扱われるものであり、<strong>本アプリ本体（<code>com.michifactory.usagereport</code>）によるデータ処理・収集とは独立</strong>しています。本アプリ本体がこれらのアクセス情報を収集・利用することはありません。
+    </p>
+
+    <h2>9. プライバシーポリシーの変更</h2>
+    <p>
+      法令改正や機能変更に応じて本ポリシーを改定することがあります。重要な変更がある場合は、本ページにて公表します。
+    </p>
+
+    <h2>10. メールでお問い合わせいただく場合</h2>
+    <p>
+      本アプリの利用者サポートやプライバシーに関するお問い合わせは、MICHIKUSAの窓口 <code>michikusa0716@gmail.com</code> までご連絡ください。当方は、利用者が送信したメールアドレス、メール本文、添付資料などを受け取り、内容の確認と回答に利用します。メールの送受信にはメールサービスが介在し、当方の受信にはGmailを利用します。お問い合わせはメール窓口での任意のやり取りです。お問い合わせの際は、対応に必要な情報だけをお送りください。送付済みの情報の取扱いや削除に関するご相談も、同じ窓口で受け付けます。
+    </p>
+    <p>
+      お問い合わせのメール（受信・送信）、本文と添付資料は、対応に必要な期間に限って保存します。保存が不要になったものは速やかに削除し、原則として各メールの受信日または送信日から1年以内に削除します。法令上の保存義務などにより保持が必要な場合は、理由と保存期間を個別に管理し、保持の必要がなくなり次第、削除します。
+    </p>
+    <p>
+      現時点では、お問い合わせメールの原文や添付資料、個人を識別または再識別できる情報を、外部AIサービスに送信しません。アプリやサポートの改善には、個人を識別・再識別できない形にまとめた問い合わせの件数や傾向などを利用します。
+    </p>
+
+    <footer>
+      &copy; 2026 MICHIKUSA
+    </footer>
+  </main>
+</body>
+</html>
